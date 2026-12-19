@@ -1,45 +1,39 @@
 ---
-import Article from "../layouts/Article.astro";
+import Page from "../layouts/Page.astro";
+import PageHead from "../components/PageHead.astro";
 ---
 
-<Article title="Animatronic Billy" kicker="NCSU FEDD" kickerHref="/projects">
-    <p class="prose dropcap">
+<Page title="Animatronic Billy">
+    <PageHead title="Animatronic Billy" deck="NCSU FEDD: Third Place" parent={{ name: "Projects", href: "/#projects" }} />
+
+    <p>
         As part of NC State's First-Year Engineering Design Development (FEDD) program, I worked in a group of five to build a life-sized animatronic replica of Billy the Puppet from the <em>Saw</em> franchise. My contributions focused on circuit design and programming: wiring the servo motor controls, integrating sensors, and writing the firmware that drove Billy's movements. The result was a fully functional animatronic capable of synchronized eye and jaw movements.
     </p>
 
-    <figure>
+    <div class="media">
         <video controls preload="metadata" playsinline>
             <source src="/FEDD1.mov" type="video/quicktime" />
             <source src="/FEDD1.mov" type="video/mp4" />
             Your browser does not support the video tag.
         </video>
-    </figure>
-
-    <figure>
-        <img src="/img/fedd-2.jpg" width="1600" height="1200" alt="FEDD project photo 1" loading="lazy" />
-    </figure>
-
-    <figure>
-        <img src="/img/fedd-3.jpg" width="1600" height="1200" alt="FEDD project photo 2" loading="lazy" />
-    </figure>
-</Article>
+        <img src="/img/fedd-2.jpg" width="1200" height="1600" alt="FEDD project photo 1" loading="lazy" />
+        <img src="/img/fedd-3.jpg" width="1200" height="1600" alt="FEDD project photo 2" loading="lazy" />
+    </div>
+</Page>
 
 <style>
-    .prose {
-        margin: 0 0 2rem;
-    }
-    .dropcap::first-letter {
-        float: left;
-        margin: 0.08em 0.1em 0 0;
-        font-size: 4.2em;
-        font-weight: 500;
-        line-height: 0.8;
-    }
-    figure {
-        margin: 0 0 2rem;
+    .media {
+        display: grid;
+        gap: 1.25rem;
+        margin-top: 2rem;
     }
     video,
     img {
+        display: block;
         width: 100%;
+    }
+    video {
+        max-height: 80vh;
+        background: var(--ink);
     }
 </style>

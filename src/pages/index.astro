@@ -1,134 +1,132 @@
 ---
-import Base from "../layouts/Base.astro";
+import Page from "../layouts/Page.astro";
 import Contributions from "../components/Contributions.astro";
-import Gallery from "../components/Gallery.astro";
-import { research, socials } from "../data/site";
+import Paintings from "../components/Paintings.astro";
+import ProjectName from "../components/ProjectName.astro";
+import Summary from "../components/Summary.astro";
+import { archive, lab, medium, projects, socials } from "../data/site";
+
+const featured = projects.filter((p) => p.featured);
+const more = projects.filter((p) => !p.featured);
+// the rest of the socials are in the footer
+const links = socials.filter((s) => ["Github", "LinkedIn", "Medium"].includes(s.name));
 ---
 
-<Base front>
-    <div class="wrap">
-        <!-- lead story + right rail -->
-        <section class="front" aria-label="Top stories">
-            <article class="lead">
-                <Gallery />
-                <h1 class="hed lead-hed">Old Man Yells at Cloud</h1>
-                <p class="lead-deck">
-                    I use this website to keep track of my projects and write small
-                    <a href="/archive">blog</a> sections.
-                </p>
-                <p class="byline">By Ronel Xavier</p>
-            </article>
+<Page>
+    <header class="intro">
+        <h1>Ronel Xavier</h1>
+        <p>
+            I'm a student at NC State working across software engineering, machine learning, and physics-based modeling. I currently do research on PUF-based authentication and counterfeit detection at the <a href={lab.href} target="_blank" rel="noopener">{lab.name}</a>.
+        </p>
+        <p>
+            Outside of research, I enjoy contributing to open source, reading about topics in human behavior and math, and rock climbing.
+        </p>
+        <ul class="links">
+            {links.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.name}</a></li>)}
+        </ul>
+    </header>
 
-            <aside class="rail">
-                <article class="rail-story">
-                    <span class="kicker">{research.kind}</span>
-                    <h2 class="hed rail-hed">
-                        <a href={research.href} target="_blank" rel="noopener">{research.name}</a>
-                    </h2>
-                    <p class="summary">{research.summary}</p>
-                    <p class="summary">{research.note}</p>
-                </article>
+    <Paintings />
 
-                <article class="rail-story">
-                    <h2 class="hed rail-subhed">Stalk me on</h2>
-                    <ul class="elsewhere">
-                        {socials.map((s) => (
-                            <li><a href={s.href} target="_blank" rel="noopener">{s.name}</a></li>
-                        ))}
-                    </ul>
-                </article>
-            </aside>
-        </section>
-
+    <section aria-labelledby="activity">
+        <h2 id="activity">GitHub activity</h2>
         <Contributions />
+    </section>
 
-        <!-- about -->
-        <section class="block about" aria-labelledby="about-head">
-            <header class="section-head">
-                <h2 id="about-head"><a href="/about">About</a></h2>
-            </header>
-            <p class="summary">Under construction. Come back soon!</p>
-        </section>
-    </div>
-</Base>
+    <section aria-labelledby="projects">
+        <h2 id="projects">Selected work</h2>
+        {featured.map((p) => (
+            <article>
+                <h3><ProjectName project={p} /></h3>
+                <p class="label">{p.kind}</p>
+                <p><Summary text={p.summary} /></p>
+            </article>
+        ))}
+    </section>
+
+    <section aria-labelledby="more">
+        <h2 id="more">More projects</h2>
+        <ul class="list">
+            {more.map((p) => (
+                <li>
+                    <strong><ProjectName project={p} /></strong> <span class="label">{p.kind}</span>
+                    <p><Summary text={p.summary} /></p>
+                </li>
+            ))}
+        </ul>
+    </section>
+
+    <section aria-labelledby="archive">
+        <h2 id="archive">Writing &amp; archive</h2>
+        <p class="tagline">Old Man Yells at Cloud</p>
+        <ul class="list">
+            <li>
+                <strong><a href={medium.href} target="_blank" rel="noopener">{medium.name}</a></strong>
+                <p>{medium.deck}</p>
+            </li>
+            {archive.map((a) => (
+                <li>
+                    <strong><a href={a.href}>{a.name}</a></strong>
+                    <p>{a.deck}</p>
+                </li>
+            ))}
+        </ul>
+    </section>
+</Page>
 
 <style>
-    .front {
-        display: grid;
-        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-        gap: 0 2rem;
-        padding: 1.5rem 0;
+    .intro p {
+        font-size: 1.1em;
     }
-
-    .lead-hed {
-        margin-top: 1.25rem;
-        font-size: clamp(2rem, 4.2vw, 3.1rem);
-        font-weight: 500;
-        line-height: 1.05;
-        letter-spacing: -0.015em;
+    h1 {
+        margin-bottom: 1.25rem;
     }
-    .lead-deck {
-        margin: 0.75rem 0 0.9rem;
-        max-width: 36rem;
-        font-size: 1.3rem;
-        line-height: 1.4;
-        color: var(--ink-soft);
-    }
-    .lead .byline {
-        margin: 0;
-    }
-
-    .rail {
-        border-left: 1px solid var(--rule);
-        padding-left: 2rem;
-    }
-    .rail-story + .rail-story {
-        margin-top: 1.5rem;
-        padding-top: 1.25rem;
-        border-top: 1px solid var(--rule);
-    }
-    .rail-hed {
-        font-size: 1.6rem;
-    }
-    .rail-subhed {
-        font-size: 1.125rem;
-    }
-
-    .elsewhere {
-        margin: 0.6rem 0 0;
+    .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem 1.25rem;
+        margin: 1.25rem 0 0;
         padding: 0;
         list-style: none;
         font-family: var(--sans);
-        font-size: 0.875rem;
+        font-size: 0.9375rem;
         font-weight: 500;
     }
-    .elsewhere li {
-        padding: 0.4rem 0;
-        border-bottom: 1px solid var(--rule);
+    section {
+        margin-top: 3.5rem;
     }
-    .elsewhere li:last-child {
-        border-bottom: 0;
+    article {
+        margin-bottom: 1.75rem;
     }
-
-    .block {
-        padding-top: 1rem;
-        padding-bottom: 2rem;
-    }
-
-    .about .summary {
+    article h3 {
         margin: 0;
     }
-
-    @media (max-width: 760px) {
-        .front {
-            grid-template-columns: 1fr;
-        }
-        .rail {
-            border-left: 0;
-            padding-left: 0;
-            margin-top: 1.75rem;
-            padding-top: 1.25rem;
-            border-top: 1px solid var(--rule);
-        }
+    article p {
+        margin: 0;
+    }
+    article .label {
+        margin: 0.1rem 0 0.35rem;
+    }
+    .list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+    .list li {
+        margin-bottom: 0.9rem;
+    }
+    .list strong {
+        margin-right: 0.4rem;
+        font-weight: 600;
+    }
+    .list p {
+        margin: 0;
+        color: var(--ink-soft);
+        line-height: 1.5;
+    }
+    .tagline {
+        font-style: italic;
+        font-size: 1.15em;
+        color: var(--muted);
     }
 </style>

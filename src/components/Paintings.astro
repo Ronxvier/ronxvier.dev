@@ -1,0 +1,40 @@
+---
+// The row of paintings below the intro, credited beneath. Each
+// title shows on hover.
+import { painter, paintings } from "../data/site";
+---
+
+<figure>
+    <div class="row">
+        {paintings.map((p) => (
+            <img src={p.src} width={p.width} height={p.height} alt={p.alt} title={`${p.title} (${p.year})`} loading="eager" decoding="sync" />
+        ))}
+    </div>
+    <figcaption>
+        Paintings by <a href={painter.href} target="_blank" rel="noopener">{painter.name}</a>
+    </figcaption>
+</figure>
+
+<style>
+    figure {
+        margin: 1.75rem 0 0;
+    }
+    .row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.75rem;
+    }
+    img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 5 / 4;
+        object-fit: cover;
+    }
+    figcaption {
+        margin-top: 0.6rem;
+        font-family: var(--sans);
+        font-size: 0.8125rem;
+        line-height: 1.5;
+        color: var(--muted);
+    }
+</style>

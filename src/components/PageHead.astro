@@ -1,0 +1,33 @@
+---
+// The top of a sub-page: the way back, the title, and a deck.
+const { title, deck, parent } = Astro.props as {
+    title: string;
+    deck?: string;
+    parent: { name: string; href: string };
+};
+---
+
+<header>
+    <nav aria-label="Breadcrumb">
+        <a href="/">Ronel Xavier</a> <span aria-hidden="true">/</span> <a href={parent.href}>{parent.name}</a>
+    </nav>
+    <h1>{title}</h1>
+    {deck && <p>{deck}</p>}
+</header>
+
+<style>
+    header {
+        margin-bottom: 2.5rem;
+    }
+    nav {
+        margin-bottom: 2rem;
+        font-family: var(--sans);
+        font-size: 0.875rem;
+        color: var(--muted);
+    }
+    p {
+        margin: 0.5rem 0 0;
+        font-size: 1.15em;
+        color: var(--muted);
+    }
+</style>

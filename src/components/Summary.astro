@@ -1,0 +1,14 @@
+---
+// A project summary. Spans between backticks are set as code, and one shaped
+// like owner/repo links to that repo.
+const { text } = Astro.props as { text: string };
+const repo = (span: string) => /^[\w.-]+\/[\w.-]+$/.test(span);
+---
+
+{text.split("`").map((t, i) => (
+    i % 2 === 0 ? t : repo(t) ? (
+        <a href={`https://github.com/${t}`} target="_blank" rel="noopener"><code>{t}</code></a>
+    ) : (
+        <code>{t}</code>
+    )
+))}
