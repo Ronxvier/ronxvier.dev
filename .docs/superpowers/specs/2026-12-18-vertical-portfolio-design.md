@@ -45,7 +45,7 @@ labels. Blackletter is reserved for the small name in the footer.
 5. Writing & archive (id `archive`): Medium, then Podcasts, Music, Books with
    their current descriptions. "Old Man Yells at Cloud" becomes the section's
    tagline. (Changed at Ronel's request after the first build: the order
-   is now intro, GitHub activity, paintings, Selected work; CatFish and Shali
+   is now intro, paintings, GitHub activity, Selected work; CatFish and Shali
    are under More projects.)
 6. Footer: all socials, including Strava and Ultra Running Magazine.
 
