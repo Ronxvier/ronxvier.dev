@@ -89,6 +89,9 @@ const links = socials.filter((s) => ["Github", "LinkedIn", "Medium"].includes(s.
         margin-bottom: 1.25rem;
     }
     .title .nameplate {
+        /* the blackletter sits low in its line box */
+        position: relative;
+        top: -0.07em;
         font-size: clamp(1.6rem, 5vw, 2.25rem);
     }
     .links {
