@@ -7,7 +7,7 @@ import { painter, paintings } from "../data/site";
 <figure>
     <div class="row">
         {paintings.map((p) => (
-            <img src={p.src} width={p.width} height={p.height} alt={p.alt} title={`${p.title} (${p.year})`} loading="eager" decoding="async" />
+            <img src={p.src} width={p.width} height={p.height} alt={p.alt} title={`${p.title} (${p.year})`} loading="eager" decoding="sync" />
         ))}
     </div>
     <figcaption>
