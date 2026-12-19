@@ -105,7 +105,7 @@ code {
     font-size: 0.8em;
 }
 
-/* the blackletter RonXvier, beside the title and in the footer */
+/* the blackletter RonXvier in the footer */
 .nameplate {
     font-family: var(--blackletter);
     font-size: 1.75rem;

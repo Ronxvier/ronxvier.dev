@@ -14,10 +14,7 @@ const links = socials.filter((s) => ["Github", "LinkedIn", "Medium"].includes(s.
 
 <Page>
     <header class="intro">
-        <div class="title">
-            <h1>Ronel Xavier</h1>
-            <span class="nameplate" aria-hidden="true">RonXvier</span>
-        </div>
+        <h1>Ronel Xavier</h1>
         <p>
             I'm a student at NC State working across software engineering, machine learning, and physics-based modeling. I currently do research on PUF-based authentication and counterfeit detection at the <a href={lab.href} target="_blank" rel="noopener">{lab.name}</a>.
         </p>
@@ -81,18 +78,8 @@ const links = socials.filter((s) => ["Github", "LinkedIn", "Medium"].includes(s.
     .intro p {
         font-size: 1.1em;
     }
-    .title {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
+    h1 {
         margin-bottom: 1.25rem;
-    }
-    .title .nameplate {
-        /* the blackletter sits low in its line box */
-        position: relative;
-        top: -0.07em;
-        font-size: clamp(1.6rem, 5vw, 2.25rem);
     }
     .links {
         display: flex;
