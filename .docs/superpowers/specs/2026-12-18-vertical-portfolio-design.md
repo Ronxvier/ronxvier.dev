@@ -46,7 +46,8 @@ labels. Blackletter is reserved for the small name in the footer.
    their current descriptions. "Old Man Yells at Cloud" becomes the section's
    tagline. (Changed at Ronel's request after the first build: the order
    is now intro, paintings, GitHub activity, Selected work; CatFish and Shali
-   are under More projects, and Algorithms is in Selected work.)
+   are under More projects, and Algorithms is in Selected work. The
+   graph is larger, with no heading or month and day labels.)
 6. Footer: all socials, including Strava and Ultra Running Magazine.
 
 ## Copy edits

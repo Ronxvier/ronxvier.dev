@@ -21,8 +21,6 @@ const SHADES = ["#e9e6de", "#ccd0e2", "#b0bae6", "#94a4e9", "#778eed"];
 
 const CELL = 13;
 const GAP = 2.5;
-const LEFT = 30;
-const TOP = 18;
 
 const days = year?.contributions ?? [];
 const utc = (date: string) => new Date(`${date}T00:00:00Z`);
@@ -30,21 +28,10 @@ const pad = days.length ? utc(days[0].date).getUTCDay() : 0;
 const cells = days.map((d, i) => ({ ...d, col: Math.floor((i + pad) / 7), row: (i + pad) % 7 }));
 const cols = cells.length ? cells.at(-1)!.col + 1 : 0;
 
-const width = LEFT + cols * CELL;
-const height = TOP + 7 * CELL;
+// no gap after the last column and row, so the graph ends flush
+const width = cols * CELL - GAP;
+const height = 7 * CELL - GAP;
 
-// a label over the first column of each month
-const monthName = new Intl.DateTimeFormat("en", { month: "short", timeZone: "UTC" });
-const ticks = cells
-    .filter((c) => utc(c.date).getUTCDate() === 1)
-    .map((c) => ({ x: LEFT + c.col * CELL, label: monthName.format(utc(c.date)) }))
-    // one in the last columns would run off the edge
-    .filter((t) => t.x <= width - 2 * CELL);
-const yticks = [
-    { row: 1, label: "Mon" },
-    { row: 3, label: "Wed" },
-    { row: 5, label: "Fri" },
-];
 const total = year ? `${year.total.lastYear.toLocaleString("en")} contributions in the last year` : "";
 ---
 
@@ -52,10 +39,8 @@ const total = year ? `${year.total.lastYear.toLocaleString("en")} contributions 
     <figure>
         <div class="scroll" tabindex="0" role="group" aria-label="Contribution graph">
             <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={total} xmlns="http://www.w3.org/2000/svg">
-                {ticks.map((t) => <text x={t.x} y={TOP - 7}>{t.label}</text>)}
-                {yticks.map((t) => <text x={0} y={TOP + t.row * CELL + CELL / 2 + 3}>{t.label}</text>)}
                 {cells.map((c) => (
-                    <rect x={LEFT + c.col * CELL} y={TOP + c.row * CELL} width={CELL - GAP} height={CELL - GAP} rx="2" fill={SHADES[c.level] ?? SHADES[0]} />
+                    <rect x={c.col * CELL} y={c.row * CELL} width={CELL - GAP} height={CELL - GAP} rx="2" fill={SHADES[c.level] ?? SHADES[0]} />
                 ))}
             </svg>
         </div>
@@ -74,13 +59,14 @@ const total = year ? `${year.total.lastYear.toLocaleString("en")} contributions 
     svg {
         display: block;
         width: 100%;
-        min-width: 620px;
+        min-width: 680px;
         height: auto;
     }
-    text {
-        font-family: var(--sans);
-        font-size: 10px;
-        fill: var(--muted);
+    /* with room to spare, the graph runs a little wider than the text */
+    @media (min-width: 860px) {
+        .scroll {
+            margin: 0 -50px;
+        }
     }
     figcaption {
         margin-top: 0.6rem;
