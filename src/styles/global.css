@@ -1,6 +1,7 @@
-/* Broadsheet edition, light only.
-   Nameplate: UnifrakturMaguntia. Headlines and body: Newsreader.
-   Bylines, kickers, captions, navigation: Libre Franklin. */
+/* A notebook printed on newsprint. The bones are nbconvert's JupyterLab export
+   (prompt gutter, code cells, outputs, DataFrames); the type and colour come
+   from the old broadsheet edition.
+   Nameplate: UnifrakturMaguntia. Prose: Newsreader. Labels: Libre Franklin. */
 
 :root {
     color-scheme: light;
@@ -16,11 +17,23 @@
     --serif: "Newsreader", "Georgia", "Times New Roman", serif;
     --sans: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
     --blackletter: "UnifrakturMaguntia", "Old English Text MT", serif;
-    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-    --page: 72rem;
-    --gutter: clamp(1rem, 3vw, 2rem);
-    --measure: 40rem;
+    --jp-code-font-family: Menlo, Consolas, "DejaVu Sans Mono", monospace;
+    --jp-content-font-size: 17px;
+    --jp-code-font-size: 13px;
+    --jp-code-line-height: 1.3077;
+
+    --jp-cell-editor-background: color-mix(in srgb, var(--ink) 4%, var(--paper));
+    --jp-cell-editor-border-color: var(--rule);
+    --jp-cell-inprompt-font-color: #5068cf;
+    --jp-cell-outprompt-font-color: #b5533a;
+    --jp-rendermime-table-row-background: color-mix(in srgb, var(--ink) 3%, var(--paper));
+
+    --jp-cell-prompt-width: 64px;
+    --jp-cell-padding: 5px;
+
+    /* matplotlib's default figure font */
+    --mpl-font: "DejaVu Sans", Verdana, "Bitstream Vera Sans", sans-serif;
 }
 
 *,
@@ -40,14 +53,13 @@ body {
     color: var(--ink);
     font-family: var(--serif);
     font-optical-sizing: auto;
-    font-size: 1.125rem;
+    font-size: var(--jp-content-font-size);
     line-height: 1.6;
     text-rendering: optimizeLegibility;
 }
 
 img,
 video {
-    display: block;
     max-width: 100%;
     height: auto;
 }
@@ -60,12 +72,8 @@ a {
     text-decoration-color: var(--muted);
     text-decoration-thickness: 1px;
     text-underline-offset: 0.18em;
-}
-
-a {
     transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
-
 a:hover {
     color: var(--accent);
     text-decoration-color: var(--accent);
@@ -81,127 +89,158 @@ a:hover {
     color: var(--ink);
 }
 
-.wrap {
-    max-width: var(--page);
-    margin: 0 auto;
-    padding: 0 var(--gutter);
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
 }
 
-/* ---- shared type roles ---- */
+/* ---- rendered markdown and HTML outputs ---- */
 
-.hed {
-    margin: 0;
+.rendered {
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: var(--jp-content-font-size);
+    line-height: 1.6;
+    overflow-wrap: break-word;
+}
+.rendered > :first-child {
+    margin-top: 0;
+}
+.rendered > :last-child {
+    margin-bottom: 0.4em;
+}
+
+.rendered h1,
+.rendered h3 {
+    margin: 1.1em 0 0.4em;
     font-family: var(--serif);
     font-weight: 600;
     line-height: 1.12;
     letter-spacing: -0.005em;
     text-wrap: balance;
 }
-
-.kicker {
-    display: block;
-    margin: 0 0 0.35rem;
-    font-family: var(--sans);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    color: var(--muted);
+.rendered h1 {
+    font-size: clamp(2.1rem, 5vw, 2.8rem);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+}
+.rendered h3 {
+    font-size: 1.45rem;
 }
 
-.summary {
-    margin: 0.45rem 0 0;
-    font-size: 1rem;
-    line-height: 1.45;
-    color: var(--ink-soft);
-}
-
-code {
-    padding: 0.1em 0.35em;
-    border-radius: 3px;
-    background: color-mix(in srgb, var(--ink) 6%, var(--paper));
-    font-family: var(--mono);
-    font-size: 0.85em;
-    color: var(--ink);
-}
-
-.byline {
-    font-family: var(--sans);
-    font-size: 0.8125rem;
-    font-weight: 700;
-    color: var(--ink);
-}
-
-.caption {
-    margin-top: 0.5rem;
-    font-family: var(--sans);
-    font-size: 0.8125rem;
-    line-height: 1.45;
-    color: var(--muted);
-}
-
-.credit {
-    font-size: 0.6875rem;
-    letter-spacing: 0.02em;
-}
-
-/* section heading: a heavy rule, then the section name */
-.section-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1rem;
-    margin: 0 0 1.25rem;
-    padding-top: 0.6rem;
+/* section heading: a heavy rule, then the section name, as in the paper */
+.rendered h2 {
+    margin: 1.6em 0 0.5em;
+    padding-top: 0.55rem;
     border-top: 2px solid var(--rule-heavy);
-}
-
-.section-head h2 {
-    margin: 0;
     font-family: var(--sans);
     font-size: 1.0625rem;
     font-weight: 800;
     letter-spacing: -0.01em;
+    line-height: 1.3;
+    scroll-margin-top: 16px;
 }
 
-.section-head > a {
+.rendered h1:first-child,
+.rendered h2:first-child,
+.rendered h3:first-child {
+    margin-top: 0.3em;
+}
+
+.rendered p {
+    margin: 0 0 0.9em;
+}
+
+.rendered ul,
+.rendered ol {
+    margin: 0 0 1em;
+    padding-left: 1.4em;
+}
+.rendered li {
+    margin: 0.2em 0;
+}
+
+.rendered blockquote {
+    margin: 0.75em 0 1em;
+    padding-left: 1.25rem;
+    border-left: 2px solid var(--rule-heavy);
+    font-style: italic;
+    font-size: 1.12em;
+    line-height: 1.5;
+}
+
+.rendered code {
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+    background: var(--jp-cell-editor-background);
+    font-family: var(--jp-code-font-family);
+    font-size: 0.78em;
+    color: var(--ink);
+}
+
+.rendered img,
+.rendered video {
+    display: block;
+    max-width: 100%;
+}
+
+.rendered .kicker + h1,
+.rendered .kicker + h3 {
+    margin-top: 0;
+}
+
+/* the small sans labels: kickers, bylines, credits */
+.kicker,
+.byline {
     font-family: var(--sans);
     font-size: 0.8125rem;
-    font-weight: 600;
+    font-weight: 700;
+    letter-spacing: 0.01em;
     color: var(--muted);
 }
-
-
-/* page turns between sections (see Base.astro); Astro skips them under
-   reduced motion. .vt-whole drops the named pieces so the page crossfades
-   as one. */
-html.vt-whole [data-astro-transition-scope] {
-    view-transition-name: none !important;
+.byline {
+    color: var(--ink);
+}
+.deck {
+    font-size: 1.25em;
+    line-height: 1.4;
+    color: var(--ink-soft);
 }
 
-@keyframes page-fade-out {
-    to { opacity: 0; }
+/* pandas DataFrame, set in the paper's sans */
+.rendered table {
+    margin: 0 0 1em;
+    border: none;
+    border-collapse: collapse;
+    border-spacing: 0;
+    font-family: var(--sans);
+    font-size: 12.5px;
+    color: var(--ink);
 }
-@keyframes page-fade-in {
-    from { opacity: 0; }
+.rendered thead {
+    border-bottom: 1px solid var(--rule-heavy);
+    vertical-align: bottom;
 }
-@keyframes page-out-left {
-    to { opacity: 0; transform: translateX(-2.5rem); }
+.rendered td,
+.rendered th,
+.rendered tr {
+    padding: 0.55em 0.6em;
+    border: none;
+    line-height: 1.4;
+    text-align: right;
+    vertical-align: middle;
+    white-space: normal;
 }
-@keyframes page-in-right {
-    from { opacity: 0; transform: translateX(2.5rem); }
+.rendered th {
+    font-weight: 700;
 }
-@keyframes page-out-right {
-    to { opacity: 0; transform: translateX(2.5rem); }
+.rendered tbody tr:nth-child(odd) {
+    background: transparent;
 }
-@keyframes page-in-left {
-    from { opacity: 0; transform: translateX(-2.5rem); }
+.rendered tbody tr:nth-child(even) {
+    background: var(--jp-rendermime-table-row-background);
 }
-
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        transition: none !important;
-        animation: none !important;
-    }
+.dataframe-wrap {
+    overflow-x: auto;
 }

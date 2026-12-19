@@ -1,0 +1,51 @@
+---
+// The paintings drawn as a matplotlib figure on the paper's colour: one row
+// of axes, titles above in Newsreader italic, axes turned off.
+import { paintings } from "../data/site";
+---
+
+<figure class="figure" aria-label="Paintings by Camille Pissarro">
+    {paintings.map((p) => (
+        <div class="ax">
+            <p class="title">{p.title} ({p.year})</p>
+            <img src={p.src} width={p.width} height={p.height} alt={p.alt} loading="eager" decoding="async" />
+        </div>
+    ))}
+</figure>
+
+<style>
+    .figure {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin: 0;
+        padding: 4px 0 8px;
+        background: var(--paper);
+    }
+    .ax {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+    .title {
+        margin: 0 0 6px;
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: 14px;
+        line-height: 1.25;
+        text-align: center;
+        color: var(--ink-soft);
+    }
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    @media (max-width: 640px) {
+        .figure {
+            flex-direction: column;
+            align-items: stretch;
+            padding: 0;
+        }
+    }
+</style>

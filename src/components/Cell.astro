@@ -1,0 +1,152 @@
+---
+// A notebook cell. With `code` it is a code cell: the prompt, the highlighted
+// source, then whatever outputs sit in the slot. Without it, a markdown cell
+// whose slot is the rendered text.
+const { n, code } = Astro.props as { n?: number; code?: string };
+
+type Token = { cls?: string; text: string };
+
+const KEYWORDS = new Set([
+    "and", "as", "def", "elif", "else", "for", "from", "if", "import", "in", "is",
+    "lambda", "not", "or", "return", "with", "None", "True", "False",
+]);
+const BUILTINS = new Set(["print", "len", "range", "zip", "open", "enumerate", "display", "sorted"]);
+
+// Enough of Python's lexer for the snippets on this site, coloured the way
+// JupyterLab's light theme colours them.
+function highlight(src: string): Token[] {
+    const re =
+        /(#.*$)|([rfb]?"(?:[^"\\\n]|\\.)*"|[rfb]?'(?:[^'\\\n]|\\.)*')|(\b\d[\d_.]*\b)|([A-Za-z_]\w*)|([=+\-*/%<>!@]+)|(\s+|.)/gm;
+    const out: Token[] = [];
+    let prev = "";
+    for (const m of src.matchAll(re)) {
+        const [text, comment, string, number, name, op] = m;
+        let cls: string | undefined;
+        if (comment) cls = "cm-comment";
+        else if (string) cls = "cm-string";
+        else if (number) cls = "cm-number";
+        else if (op) cls = "cm-operator";
+        else if (name) {
+            if (KEYWORDS.has(name)) cls = name === "in" || name === "is" || name === "not" || name === "and" || name === "or" ? "cm-operator" : "cm-keyword";
+            else if (prev === "def") cls = "cm-def";
+            else if (out.at(-1)?.text === ".") cls = "cm-property";
+            else if (BUILTINS.has(name)) cls = "cm-builtin";
+        }
+        out.push({ cls, text });
+        if (text.trim()) prev = text;
+    }
+    return out;
+}
+
+const tokens = code ? highlight(code.replace(/^\n+|\s+$/g, "")) : [];
+---
+
+{code !== undefined ? (
+    <div class="cell code-cell">
+        <div class="input">
+            <div class="prompt in">In&nbsp;[{n ?? " "}]:</div>
+            <div class="editor"><pre>{tokens.map((t) => (t.cls ? <span class={t.cls}>{t.text}</span> : t.text))}</pre></div>
+        </div>
+        <slot />
+    </div>
+) : (
+    <div class="cell markdown-cell">
+        <div class="prompt"></div>
+        <div class="rendered"><slot /></div>
+    </div>
+)}
+
+<style>
+    .cell {
+        padding: var(--jp-cell-padding);
+    }
+    .input,
+    .markdown-cell {
+        display: flex;
+        align-items: flex-start;
+    }
+    .prompt {
+        flex: 0 0 var(--jp-cell-prompt-width);
+        width: var(--jp-cell-prompt-width);
+        padding: 7px 6px 0 0;
+        font-family: var(--jp-code-font-family);
+        font-size: var(--jp-code-font-size);
+        line-height: var(--jp-code-line-height);
+        text-align: right;
+        white-space: nowrap;
+        color: var(--jp-cell-inprompt-font-color);
+    }
+    .editor {
+        flex: 1 1 auto;
+        min-width: 0;
+        border: 1px solid var(--jp-cell-editor-border-color);
+        border-radius: 0;
+        background: var(--jp-cell-editor-background);
+    }
+    .editor pre {
+        margin: 0;
+        padding: 6px 8px;
+        overflow-x: auto;
+        font-family: var(--jp-code-font-family);
+        font-size: var(--jp-code-font-size);
+        line-height: var(--jp-code-line-height);
+        color: var(--ink);
+    }
+
+    .cm-keyword {
+        color: #008000;
+        font-weight: bold;
+    }
+    .cm-operator {
+        color: #aa22ff;
+        font-weight: bold;
+    }
+    .cm-string {
+        color: #ba2121;
+    }
+    .cm-number {
+        color: #008800;
+    }
+    .cm-comment {
+        color: #408080;
+        font-style: italic;
+    }
+    .cm-def {
+        color: #0000ff;
+    }
+    .cm-builtin {
+        color: #008000;
+    }
+    .cm-property {
+        color: #0055aa;
+    }
+
+    .rendered {
+        flex: 1 1 auto;
+        min-width: 0;
+        padding-right: 20px;
+    }
+
+    /* nbconvert's narrow layout: prompts sit above their cells */
+    @media (max-width: 760px) {
+        .input,
+        .markdown-cell {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        .prompt {
+            flex-basis: auto;
+            width: auto;
+            text-align: left;
+        }
+        .markdown-cell .prompt {
+            display: none;
+        }
+        .editor {
+            width: 100%;
+        }
+        .rendered {
+            padding-right: 0;
+        }
+    }
+</style>

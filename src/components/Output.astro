@@ -1,0 +1,67 @@
+---
+// One output of a code cell. Only an execute_result (`n` given) gets an
+// Out prompt; display_data and stdout sit under an empty one, as in Jupyter.
+const { n, stream = false } = Astro.props as { n?: number; stream?: boolean };
+---
+
+<div class="output">
+    <div class="prompt">{n !== undefined && <>Out[{n}]:</>}</div>
+    {stream ? (
+        <pre class="stream"><slot /></pre>
+    ) : (
+        <div class="rendered"><slot /></div>
+    )}
+</div>
+
+<style>
+    .output {
+        display: flex;
+        align-items: flex-start;
+        margin-top: var(--jp-cell-padding);
+    }
+    .prompt {
+        flex: 0 0 var(--jp-cell-prompt-width);
+        width: var(--jp-cell-prompt-width);
+        padding: 7px 6px 0 0;
+        font-family: var(--jp-code-font-family);
+        font-size: var(--jp-code-font-size);
+        line-height: var(--jp-code-line-height);
+        text-align: right;
+        white-space: nowrap;
+        color: var(--jp-cell-outprompt-font-color);
+    }
+    .rendered,
+    .stream {
+        flex: 1 1 auto;
+        min-width: 0;
+        padding: 4px 0 0;
+    }
+    .stream {
+        margin: 0;
+        overflow-x: auto;
+        font-family: var(--jp-code-font-family);
+        font-size: var(--jp-code-font-size);
+        line-height: var(--jp-code-line-height);
+        color: var(--ink);
+        white-space: pre-wrap;
+    }
+
+    @media (max-width: 760px) {
+        .output {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        .prompt {
+            flex-basis: auto;
+            width: auto;
+            text-align: left;
+        }
+        .prompt:empty {
+            display: none;
+        }
+        .rendered,
+        .stream {
+            width: 100%;
+        }
+    }
+</style>

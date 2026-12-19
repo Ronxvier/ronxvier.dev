@@ -1,0 +1,54 @@
+---
+// The opening markdown cell of a sub-notebook: the compact nameplate with the
+// notebook's path beside it, then a kicker, the title, and a deck.
+import Cell from "./Cell.astro";
+
+const { title, file, deck, parent } = Astro.props as {
+    title: string;
+    file: string;
+    deck?: string;
+    parent?: { name: string; href: string };
+};
+---
+
+<Cell>
+    <div class="masthead">
+        <a href="/" class="nameplate" aria-label="Ronel Xavier, home">RonXvier</a>
+        <span class="path">
+            <a href="/">~</a>{parent && <> / <a href={parent.href}>{parent.name.toLowerCase()}</a></>} / {file}.ipynb
+        </span>
+    </div>
+    {parent && <p class="kicker"><a href={parent.href}>{parent.name}</a></p>}
+    <h1>{title}</h1>
+    {deck && <p class="deck">{deck}</p>}
+</Cell>
+
+<style>
+    .masthead {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.4rem 1.5rem;
+        padding-bottom: 0.6rem;
+        margin-bottom: 1.75rem;
+        border-bottom: 1px solid var(--rule);
+    }
+    .nameplate {
+        font-family: var(--blackletter);
+        font-size: 2.1rem;
+        line-height: 1;
+        text-decoration: none;
+    }
+    .path {
+        font-family: var(--jp-code-font-family);
+        font-size: 12px;
+        color: var(--muted);
+    }
+    .kicker {
+        margin-bottom: 0.3em !important;
+    }
+    .kicker a {
+        text-decoration: none;
+    }
+</style>
