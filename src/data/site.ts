@@ -15,7 +15,7 @@ export const socials = [
 
 export type Painting = { src: string; width: number; height: number; title: string; year: number; alt: string };
 
-// The small row of paintings in the archive section. The files are 1600px copies of the originals beside them.
+// The row of paintings at the top of the front page. The files are 1600px copies of the originals beside them.
 export const painter = { name: "Camille Pissarro", href: "https://www.nga.gov/artists/1791-camille-pissarro" };
 
 export const paintings: Painting[] = [

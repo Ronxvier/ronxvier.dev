@@ -1,22 +1,23 @@
 ---
-// A small row of paintings with one credit line beneath.
+// The row of paintings that opens the front page, credited beneath. Each
+// title shows on hover.
 import { painter, paintings } from "../data/site";
 ---
 
 <figure>
     <div class="row">
         {paintings.map((p) => (
-            <img src={p.src} width={p.width} height={p.height} alt={p.alt} title={`${p.title} (${p.year})`} loading="lazy" decoding="async" />
+            <img src={p.src} width={p.width} height={p.height} alt={p.alt} title={`${p.title} (${p.year})`} loading="eager" decoding="async" />
         ))}
     </div>
     <figcaption>
-        Paintings by <a href={painter.href} target="_blank" rel="noopener">{painter.name}</a>: {paintings.map((p, i) => <>{i > 0 && ", "}<em>{p.title}</em> ({p.year})</>)}.
+        Paintings by <a href={painter.href} target="_blank" rel="noopener">{painter.name}</a>
     </figcaption>
 </figure>
 
 <style>
     figure {
-        margin: 2rem 0 0;
+        margin: 0 0 2.25rem;
     }
     .row {
         display: grid;

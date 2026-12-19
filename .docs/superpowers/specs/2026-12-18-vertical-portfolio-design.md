@@ -44,7 +44,8 @@ labels. Blackletter is reserved for the small name in the footer.
    matplotlib look. Scrolls sideways on phones so it stays legible.
 5. Writing & archive (id `archive`): Medium, then Podcasts, Music, Books with
    their current descriptions. "Old Man Yells at Cloud" becomes the section's
-   tagline, with the three paintings as a small credited row beneath it.
+   tagline. (The paintings moved to the top of the page, above the intro,
+   at Ronel's request after the first build.)
 6. Footer: all socials, including Strava and Ultra Running Magazine.
 
 ## Copy edits
