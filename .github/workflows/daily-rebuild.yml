@@ -1,0 +1,25 @@
+# The contribution graph is fetched at build time, so redeploy once a day to
+# keep it current. Needs a VERCEL_DEPLOY_HOOK_URL repo secret.
+name: Daily rebuild
+
+on:
+  schedule:
+    - cron: "17 9 * * *" # 09:17 UTC, early morning Eastern
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Trigger Vercel deploy hook
+        env:
+          HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$HOOK_URL" ]; then
+            echo "::error::VERCEL_DEPLOY_HOOK_URL secret is not set"
+            exit 1
+          fi
+          curl --fail --silent --show-error --max-time 30 -X POST "$HOOK_URL"

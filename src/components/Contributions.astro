@@ -1,7 +1,8 @@
 ---
 // A year of GitHub contributions, shaded from the paper's rule colour up to the
 // accent.
-// Fetched once at build time, so the graph is as fresh as the last deploy.
+// Fetched once at build time, so the graph is as fresh as the last deploy;
+// .github/workflows/daily-rebuild.yml redeploys the site daily.
 // If the fetch fails the figure is left out rather than drawn empty.
 import { github } from "../data/site";
 
