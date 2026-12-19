@@ -1,16 +1,15 @@
 ---
-// One archive list (podcasts, music, or books), one markdown cell per entry.
+// One archive list (podcasts, music, or books).
 // `quote` sets the text as a blockquote; `verse` sets lyric lines one per line.
-import Cell from "./Cell.astro";
 import type { Entry } from "../data/site";
 
 const { entries, style = "review" } = Astro.props as { entries: Entry[]; style?: "review" | "quote" | "verse" };
 ---
 
 {entries.map((e) => (
-    <Cell>
-        <h3><a href={e.href} target="_blank" rel="noopener">{e.title}</a></h3>
-        <p class="kicker">{e.by}</p>
+    <article>
+        <h2><a href={e.href} target="_blank" rel="noopener">{e.title}</a></h2>
+        <p class="label">{e.by}</p>
         {style === "review" && <p>{e.text}</p>}
         {style === "quote" && <blockquote><p>{e.text}</p></blockquote>}
         {style === "verse" && e.lines && (
@@ -18,6 +17,19 @@ const { entries, style = "review" } = Astro.props as { entries: Entry[]; style?:
                 <p>{e.lines.map((l, i) => <>{i > 0 && <br />}{l}</>)}</p>
             </blockquote>
         )}
-        {e.note && <p class="kicker">{e.note}</p>}
-    </Cell>
+        {e.note && <p class="label">{e.note}</p>}
+    </article>
 ))}
+
+<style>
+    article {
+        margin-bottom: 2.5rem;
+    }
+    h2 {
+        margin: 0 0 0.2rem;
+        font-size: 1.3rem;
+    }
+    .label {
+        margin-bottom: 0.6rem;
+    }
+</style>

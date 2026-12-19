@@ -15,7 +15,7 @@ export const socials = [
 
 export type Painting = { src: string; width: number; height: number; title: string; year: number; alt: string };
 
-// Front page gallery. The files are 1600px copies of the originals beside them.
+// The small row of paintings in the archive section. The files are 1600px copies of the originals beside them.
 export const painter = { name: "Camille Pissarro", href: "https://www.nga.gov/artists/1791-camille-pissarro" };
 
 export const paintings: Painting[] = [
@@ -48,32 +48,52 @@ export const paintings: Painting[] = [
 // Front page contribution graph.
 export const github = { user: "Ronxvier" };
 
-export const research = {
-    name: "Research",
-    kind: "Wong Research Group",
-    href: "https://ncsu-wong.org/research.html",
-    summary:
-        "I'm currently working at Wong Research Group on software engineering and computer vision research for PUF-based authentication and counterfeit detection. My work focuses on improving the deployment and performance of a research-grade mobile imaging system.",
-    note: "Unfortunately I'm unable to talk about the details, but I'll be able to share more once our work is published.",
-};
+// Linked from the intro.
+export const lab = { name: "Wong Research Group", href: "https://ncsu-wong.org/research.html" };
 
 // Backticks in a summary set that span as code; owner/repo spans also link to GitHub.
-export type Project = { name: string; kind: string; href?: string; summary: string };
+// `featured` projects get a full entry under Selected work, in this order; the
+// rest are listed under More projects.
+export type Project = { name: string; kind: string; href?: string; summary: string; featured?: boolean };
 
 export const projects: Project[] = [
     {
-        name: "VimMotions",
-        kind: "JavaScript",
-        href: "https://github.com/Ronxvier/VimMotions",
+        name: "Open source",
+        kind: "Python, C++",
+        href: "https://github.com/Ronxvier/",
+        featured: true,
         summary:
-            "Chrome Extension that allows for Vim-style keybindings for efficient text navigation and editing in browser inputs, with 1,700+ installs on the Chrome Webstore.",
+            "I've contributed to `llvm/llvm-project` and `neuralinkcorp/datarepo`. Terrorizing maintainers with my open source contributions.",
     },
     {
         name: "nanograd",
         kind: "Python",
         href: "https://github.com/Ronxvier/nanograd",
+        featured: true,
         summary:
             "My “deep learning library from scratch” pet-project. Started as an implementation of Andrej Karpathy's micrograd, has since grown as I implement more optimizations.",
+    },
+    {
+        name: "VimMotions",
+        kind: "JavaScript",
+        href: "https://github.com/Ronxvier/VimMotions",
+        featured: true,
+        summary:
+            "Chrome Extension that allows for Vim-style keybindings for efficient text navigation and editing in browser inputs, with 1,700+ installs on the Chrome Webstore.",
+    },
+    {
+        name: "CatFish",
+        kind: "TypeScript, Python",
+        href: "https://github.com/EthicalFlipper/Catfish",
+        featured: true,
+        summary: "AI catfishing detection for Tinder. Built for Hack_NCState 2026.",
+    },
+    {
+        name: "Shali",
+        kind: "Rust",
+        href: "https://github.com/Ronxvier/Shali",
+        featured: true,
+        summary: "CLI notes app with AES-GCM-SIV encryption, built in Rust.",
     },
     {
         name: "Algorithms",
@@ -83,37 +103,11 @@ export const projects: Project[] = [
             "I keep a few DSA repos containing notes and code from online courses I've taken and problems I've done. Check them out: `ronxvier/neetcode-submissions`, `ronxvier/algorithms`, `ronxvier/grokking-algorithms`.",
     },
     {
-        name: "Contributions",
-        kind: "Python, C++",
-        href: "https://github.com/Ronxvier/",
-        summary:
-            "Terrorizing maintainers with my open source contributions. I've contributed to `llvm/llvm-project`, and `neuralinkcorp/datarepo`.",
-    },
-
-    {
         name: "Interpreters",
         kind: "Java",
         href: "https://github.com/Ronxvier/Interpreters",
         summary:
             "Notes and interpreter implementations following Robert Nystrom's Crafting Interpreters, written in Java.",
-    },
-    {
-        name: "CatFish",
-        kind: "TypeScript, Python",
-        href: "https://github.com/EthicalFlipper/Catfish",
-        summary: "AI catfishing detection for Tinder. Built for Hack_NCState 2026.",
-    },
-    {
-        name: "Medium",
-        kind: "Writing",
-        href: "https://www.medium.com/@ronxvier",
-        summary: "I occasionally write articles about computer stuff.",
-    },
-    {
-        name: "Shali",
-        kind: "Rust",
-        href: "https://github.com/Ronxvier/Shali",
-        summary: "CLI notes app with AES-GCM-SIV encryption, built in Rust.",
     },
     {
         name: "ymir.nvim",
@@ -385,6 +379,12 @@ export const books: Entry[] = [
         note: "Audiobook on spotify is pretty good.",
     },
 ];
+
+export const medium = {
+    name: "Medium",
+    href: "https://www.medium.com/@ronxvier",
+    deck: "I occasionally write articles about computer stuff.",
+};
 
 export const archive = [
     { name: "Podcasts", href: "/archive-bin/podcasts", deck: "What I've been listening to as of late.", entries: podcasts },

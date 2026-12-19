@@ -1,13 +1,13 @@
 ---
-import Notebook from "../../layouts/Notebook.astro";
-import NotebookHead from "../../components/NotebookHead.astro";
+import Page from "../../layouts/Page.astro";
+import PageHead from "../../components/PageHead.astro";
 import EntryList from "../../components/EntryList.astro";
 import { archive } from "../../data/site";
 
 const section = archive.find((a) => a.name === "Podcasts")!;
 ---
 
-<Notebook title="Podcasts">
-    <NotebookHead title="Podcasts" file="podcasts" deck={section.deck} parent={{ name: "Archive", href: "/#archive" }} />
+<Page title="Podcasts">
+    <PageHead title="Podcasts" deck={section.deck} parent={{ name: "Archive", href: "/#archive" }} />
     <EntryList entries={section.entries} style="review" />
-</Notebook>
+</Page>

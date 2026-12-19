@@ -1,6 +1,6 @@
 ---
-// A year of GitHub contributions drawn like a matplotlib pcolormesh: a
-// colormap from the paper's rule colour up to the accent, cells edged in paper.
+// A year of GitHub contributions, shaded from the paper's rule colour up to the
+// accent.
 // Fetched once at build time, so the graph is as fresh as the last deploy.
 // If the fetch fails the figure is left out rather than drawn empty.
 import { github } from "../data/site";
@@ -16,14 +16,13 @@ try {
     year = null;
 }
 
-// LinearSegmentedColormap.from_list(["#e9e6de", "#778eed"]) at levels 0-4
-const CMAP = ["#e9e6de", "#ccd0e2", "#b0bae6", "#94a4e9", "#778eed"];
+// fills for levels 0-4
+const SHADES = ["#e9e6de", "#ccd0e2", "#b0bae6", "#94a4e9", "#778eed"];
 
-const CELL = 10;
-const LEFT = 34;
-const TOP = 26;
-const BOTTOM = 24;
-const RIGHT = 8;
+const CELL = 13;
+const GAP = 2.5;
+const LEFT = 30;
+const TOP = 18;
 
 const days = year?.contributions ?? [];
 const utc = (date: string) => new Date(`${date}T00:00:00Z`);
@@ -31,14 +30,16 @@ const pad = days.length ? utc(days[0].date).getUTCDay() : 0;
 const cells = days.map((d, i) => ({ ...d, col: Math.floor((i + pad) / 7), row: (i + pad) % 7 }));
 const cols = cells.length ? cells.at(-1)!.col + 1 : 0;
 
-const width = LEFT + cols * CELL + RIGHT;
-const height = TOP + 7 * CELL + BOTTOM;
+const width = LEFT + cols * CELL;
+const height = TOP + 7 * CELL;
 
-// an x tick at the first column of each month
+// a label over the first column of each month
 const monthName = new Intl.DateTimeFormat("en", { month: "short", timeZone: "UTC" });
 const ticks = cells
     .filter((c) => utc(c.date).getUTCDate() === 1)
-    .map((c) => ({ x: LEFT + c.col * CELL + CELL / 2, label: monthName.format(utc(c.date)) }));
+    .map((c) => ({ x: LEFT + c.col * CELL, label: monthName.format(utc(c.date)) }))
+    // one in the last columns would run off the edge
+    .filter((t) => t.x <= width - 2 * CELL);
 const yticks = [
     { row: 1, label: "Mon" },
     { row: 3, label: "Wed" },
@@ -48,49 +49,43 @@ const total = year ? `${year.total.lastYear.toLocaleString("en")} contributions 
 ---
 
 {year && cols > 0 && (
-    <svg
-        class="figure"
-        viewBox={`0 0 ${width} ${height}`}
-        role="img"
-        aria-label={total}
-        xmlns="http://www.w3.org/2000/svg"
-    >
-        <text x={LEFT + (cols * CELL) / 2} y={TOP - 9} text-anchor="middle" class="title">{total}</text>
-        {cells.map((c) => (
-            <rect x={LEFT + c.col * CELL} y={TOP + c.row * CELL} width={CELL} height={CELL} fill={CMAP[c.level] ?? CMAP[0]} class="cell" />
-        ))}
-        {ticks.map((t) => (
-            <g>
-                <line x1={t.x} x2={t.x} y1={TOP + 7 * CELL + 1} y2={TOP + 7 * CELL + 4.5} stroke="#121212" stroke-width="0.8" />
-                <text x={t.x} y={TOP + 7 * CELL + 13} text-anchor="middle" class="tick">{t.label}</text>
-            </g>
-        ))}
-        {yticks.map((t) => (
-            <g>
-                <line x1={LEFT - 4.5} x2={LEFT - 1} y1={TOP + t.row * CELL + CELL / 2} y2={TOP + t.row * CELL + CELL / 2} stroke="#121212" stroke-width="0.8" />
-                <text x={LEFT - 6} y={TOP + t.row * CELL + CELL / 2 + 3} text-anchor="end" class="tick">{t.label}</text>
-            </g>
-        ))}
-    </svg>
+    <figure>
+        <div class="scroll" tabindex="0" role="group" aria-label="Contribution graph">
+            <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={total} xmlns="http://www.w3.org/2000/svg">
+                {ticks.map((t) => <text x={t.x} y={TOP - 7}>{t.label}</text>)}
+                {yticks.map((t) => <text x={0} y={TOP + t.row * CELL + CELL / 2 + 3}>{t.label}</text>)}
+                {cells.map((c) => (
+                    <rect x={LEFT + c.col * CELL} y={TOP + c.row * CELL} width={CELL - GAP} height={CELL - GAP} rx="2" fill={SHADES[c.level] ?? SHADES[0]} />
+                ))}
+            </svg>
+        </div>
+        <figcaption>{total}</figcaption>
+    </figure>
 )}
 
 <style>
-    .figure {
+    figure {
+        margin: 0;
+    }
+    /* on a phone the year keeps a legible size and scrolls sideways */
+    .scroll {
+        overflow-x: auto;
+    }
+    svg {
         display: block;
         width: 100%;
+        min-width: 620px;
         height: auto;
-        font-family: var(--mpl-font);
     }
-    .cell {
-        stroke: var(--paper);
-        stroke-width: 1.4;
+    text {
+        font-family: var(--sans);
+        font-size: 10px;
+        fill: var(--muted);
     }
-    .title {
-        font-size: 9px;
-        fill: var(--ink);
-    }
-    .tick {
-        font-size: 7px;
-        fill: var(--ink);
+    figcaption {
+        margin-top: 0.6rem;
+        font-family: var(--sans);
+        font-size: 0.8125rem;
+        color: var(--muted);
     }
 </style>

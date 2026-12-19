@@ -1,0 +1,10 @@
+---
+// A project's name, linked when it has somewhere to go.
+import type { Project } from "../data/site";
+
+const { project } = Astro.props as { project: Project };
+const { name, href } = project;
+const external = href?.startsWith("http");
+---
+
+{href ? <a href={href} target={external ? "_blank" : undefined} rel={external ? "noopener" : undefined}>{name}</a> : name}

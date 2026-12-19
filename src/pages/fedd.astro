@@ -1,46 +1,39 @@
 ---
-import Notebook from "../layouts/Notebook.astro";
-import NotebookHead from "../components/NotebookHead.astro";
-import Cell from "../components/Cell.astro";
-import Output from "../components/Output.astro";
-
-const videoCode = `
-from IPython.display import Video, Image
-
-Video("FEDD1.mov")
-`;
-
-const photosCode = `
-display(Image("fedd-2.jpg", width=640))
-display(Image("fedd-3.jpg", width=640))
-`;
+import Page from "../layouts/Page.astro";
+import PageHead from "../components/PageHead.astro";
 ---
 
-<Notebook title="Animatronic Billy">
-    <NotebookHead title="Animatronic Billy" file="fedd" deck="NCSU FEDD: Third Place" parent={{ name: "Projects", href: "/#projects" }} />
+<Page title="Animatronic Billy">
+    <PageHead title="Animatronic Billy" deck="NCSU FEDD: Third Place" parent={{ name: "Projects", href: "/#projects" }} />
 
-    <Cell>
-        <p>
-            As part of NC State's First-Year Engineering Design Development (FEDD) program, I worked in a group of five to build a life-sized animatronic replica of Billy the Puppet from the <em>Saw</em> franchise. My contributions focused on circuit design and programming: wiring the servo motor controls, integrating sensors, and writing the firmware that drove Billy's movements. The result was a fully functional animatronic capable of synchronized eye and jaw movements.
-        </p>
-    </Cell>
+    <p>
+        As part of NC State's First-Year Engineering Design Development (FEDD) program, I worked in a group of five to build a life-sized animatronic replica of Billy the Puppet from the <em>Saw</em> franchise. My contributions focused on circuit design and programming: wiring the servo motor controls, integrating sensors, and writing the firmware that drove Billy's movements. The result was a fully functional animatronic capable of synchronized eye and jaw movements.
+    </p>
 
-    <Cell n={1} code={videoCode}>
-        <Output n={1}>
-            <video controls preload="metadata" playsinline width="640">
-                <source src="/FEDD1.mov" type="video/quicktime" />
-                <source src="/FEDD1.mov" type="video/mp4" />
-                Your browser does not support the video tag.
-            </video>
-        </Output>
-    </Cell>
+    <div class="media">
+        <video controls preload="metadata" playsinline>
+            <source src="/FEDD1.mov" type="video/quicktime" />
+            <source src="/FEDD1.mov" type="video/mp4" />
+            Your browser does not support the video tag.
+        </video>
+        <img src="/img/fedd-2.jpg" width="1200" height="1600" alt="FEDD project photo 1" loading="lazy" />
+        <img src="/img/fedd-3.jpg" width="1200" height="1600" alt="FEDD project photo 2" loading="lazy" />
+    </div>
+</Page>
 
-    <Cell n={2} code={photosCode}>
-        <Output>
-            <img src="/img/fedd-2.jpg" width="640" height="480" alt="FEDD project photo 1" loading="lazy" />
-        </Output>
-        <Output>
-            <img src="/img/fedd-3.jpg" width="640" height="480" alt="FEDD project photo 2" loading="lazy" />
-        </Output>
-    </Cell>
-</Notebook>
+<style>
+    .media {
+        display: grid;
+        gap: 1.25rem;
+        margin-top: 2rem;
+    }
+    video,
+    img {
+        display: block;
+        width: 100%;
+    }
+    video {
+        max-height: 80vh;
+        background: var(--ink);
+    }
+</style>

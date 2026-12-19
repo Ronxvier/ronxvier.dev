@@ -1,0 +1,79 @@
+---
+// Every page: one narrow column, closed by the footer.
+import "../styles/global.css";
+import { socials } from "../data/site";
+
+const {
+    title,
+    description = "Ronel Xavier: software engineering, machine learning, and physics-based modeling. Projects, open source, and an archive of podcasts, music, and books.",
+} = Astro.props as { title?: string; description?: string };
+const pageTitle = title ? `${title} | Ronel Xavier` : "Ronel Xavier";
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{pageTitle}</title>
+        <meta name="description" content={description} />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=UnifrakturMaguntia&display=swap"
+        />
+    </head>
+    <body>
+        <main>
+            <slot />
+        </main>
+        <footer>
+            <a href="/" class="name" aria-label="Ronel Xavier, home">RonXvier</a>
+            <ul>
+                {socials.map((s) => (
+                    <li><a href={s.href} target="_blank" rel="noopener">{s.name}</a></li>
+                ))}
+            </ul>
+        </footer>
+    </body>
+</html>
+
+<style>
+    main,
+    footer {
+        max-width: calc(var(--column) + 2 * var(--gutter));
+        margin: 0 auto;
+        padding: 0 var(--gutter);
+    }
+    main {
+        padding-top: clamp(2.5rem, 8vw, 5rem);
+        padding-bottom: 4rem;
+    }
+    footer {
+        padding-bottom: 3rem;
+    }
+    .name {
+        display: inline-block;
+        margin-bottom: 0.9rem;
+        font-family: var(--blackletter);
+        font-size: 1.75rem;
+        line-height: 1;
+        color: var(--ink);
+        text-decoration: none;
+    }
+    ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem 1.25rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-family: var(--sans);
+        font-size: 0.8125rem;
+    }
+    li {
+        margin: 0;
+    }
+</style>
