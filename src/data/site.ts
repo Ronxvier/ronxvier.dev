@@ -15,7 +15,7 @@ export const socials = [
 
 export type Painting = { src: string; width: number; height: number; title: string; year: number; alt: string };
 
-// The row of paintings at the top of the front page. The files are 1600px copies of the originals beside them.
+// The row of paintings on the front page. The files are 1600px copies of the originals beside them.
 export const painter = { name: "Camille Pissarro", href: "https://www.nga.gov/artists/1791-camille-pissarro" };
 
 export const paintings: Painting[] = [
@@ -85,14 +85,12 @@ export const projects: Project[] = [
         name: "CatFish",
         kind: "TypeScript, Python",
         href: "https://github.com/EthicalFlipper/Catfish",
-        featured: true,
         summary: "AI catfishing detection for Tinder. Built for Hack_NCState 2026.",
     },
     {
         name: "Shali",
         kind: "Rust",
         href: "https://github.com/Ronxvier/Shali",
-        featured: true,
         summary: "CLI notes app with AES-GCM-SIV encryption, built in Rust.",
     },
     {

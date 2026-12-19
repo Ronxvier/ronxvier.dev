@@ -13,8 +13,6 @@ const links = socials.filter((s) => ["Github", "LinkedIn", "Medium"].includes(s.
 ---
 
 <Page>
-    <Paintings />
-
     <header class="intro">
         <h1>Ronel Xavier</h1>
         <p>
@@ -27,6 +25,13 @@ const links = socials.filter((s) => ["Github", "LinkedIn", "Medium"].includes(s.
             {links.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.name}</a></li>)}
         </ul>
     </header>
+
+    <section aria-labelledby="activity">
+        <h2 id="activity">GitHub activity</h2>
+        <Contributions />
+    </section>
+
+    <Paintings />
 
     <section aria-labelledby="projects">
         <h2 id="projects">Selected work</h2>
@@ -49,11 +54,6 @@ const links = socials.filter((s) => ["Github", "LinkedIn", "Medium"].includes(s.
                 </li>
             ))}
         </ul>
-    </section>
-
-    <section aria-labelledby="activity">
-        <h2 id="activity">GitHub activity</h2>
-        <Contributions />
     </section>
 
     <section aria-labelledby="archive">
