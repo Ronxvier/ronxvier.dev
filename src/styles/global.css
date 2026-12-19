@@ -1,5 +1,5 @@
 /* One narrow column on cream paper.
-   Prose: Newsreader. Labels: Libre Franklin. Footer name: UnifrakturMaguntia. */
+   Prose: Newsreader. Labels: Libre Franklin. Nameplate: UnifrakturMaguntia. */
 
 :root {
     color-scheme: light;
@@ -103,6 +103,15 @@ blockquote {
 code {
     font-family: var(--mono);
     font-size: 0.8em;
+}
+
+/* the blackletter RonXvier, beside the title and in the footer */
+.nameplate {
+    font-family: var(--blackletter);
+    font-size: 1.75rem;
+    line-height: 1;
+    color: var(--ink);
+    text-decoration: none;
 }
 
 /* small sans text: stacks, authors, credits */

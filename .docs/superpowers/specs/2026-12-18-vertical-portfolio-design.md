@@ -23,7 +23,8 @@ and he likes having them.
 
 ## Front page, top to bottom
 Column about 700px, centered. Cream paper, Newsreader prose, Libre Franklin
-labels. Blackletter is reserved for the small name in the footer.
+labels. Blackletter is reserved for the RonXvier
+nameplate, at the right of the title row and in the footer.
 
 1. Intro: name as h1, intro text, links (GitHub, LinkedIn, Medium). Photo to
    the left, stacked above on phones. No photo is in the repo, so the intro is
