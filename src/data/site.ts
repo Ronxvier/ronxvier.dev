@@ -71,7 +71,7 @@ export const projects: Project[] = [
         href: "https://github.com/Ronxvier/nanograd",
         featured: true,
         summary:
-            "Deep learning library written in pure python and numPy, with scalar and tensor backpropagation. Used to train a handwriting classifier on the MNIST dataset. Thank you Andrej Karpathy!",
+            "Deep learning library written in pure python and NumPy, with scalar and tensor backpropagation. Used to train a handwriting classifier on the MNIST dataset. Thank you Andrej Karpathy!",
     },
     {
         name: "VimMotions",
